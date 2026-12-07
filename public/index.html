@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vattenverket – från sjövatten till dricksvatten</title>
+<meta name="description" content="Bygg kedjan som renar vattnet, förstå varje steg och hitta felet när vattnet inte är som det ska. Kemi åk 7–9.">
+<meta name="skolappar:kotten" content="top-left">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-07">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--papper:#f7f2e6;--text:#243038;--accent:#2b6a8f;--mork:#1b465e;--ljus:#cfe0ea;--stjarna:#e8b53a;--fel:#c0392b;--kort:#fffdf7;}
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hud" id="hud">
+  <div class="hud-rad">
+    <span class="hud-niva" id="hudniva" role="status">Nivå 1</span>
+    <span class="hud-upg" id="hudupg" role="status">1/5</span>
+    <span class="hud-stjarnor" id="hudstjarnor" role="status">0 ★</span>
+    <button class="hud-knapp" id="ljudknapp" aria-label="Stäng av ljud">🔊</button>
+  </div>
+</header>
+
+<main id="spela" hidden>
+  <p class="fragrad" id="fragrad"></p>
+  <div class="scen" id="scen"></div>
+  <div class="kortrad" id="kortrad"></div>
+  <p class="forklaring" id="forklaring" role="status" hidden></p>
+  <div class="nastarad" id="nastarad"><button class="nasta" id="nasta" hidden>Nästa</button></div>
+</main>
+
+<div id="startskarm" class="skarm">
+  <div class="start-lada">
+    <h1>Vattenverket</h1>
+    <p class="underrubrik">Följ vattnet från sjön till kranen: sila, sedimentera, filtrera, rena med kol och döda bakterierna.</p>
+    <button class="play" aria-label="Börja spela">Börja</button>
+    <details class="vuxen">
+      <summary>För dig som är vuxen</summary>
+      <p>Vattenverket tränar vattenrening som kemisk processkedja. Nivå 1: barnet bygger kedjan galler → sedimentering → sandfilter → aktivt kol → desinfektion genom att trycka på steget som fattas. Nivå 2: varje steg får en förklaring – vad gallret fångar, vad sanden håller kvar, varför kol behövs och varför vattnet desinficeras. Nivå 3: felsökning – grumligt vatten, unken lukt, bakterier i provet och förorenad råvattenkälla.</p>
+      <p><strong>Kemi åk 7–9.</strong> Det som tränas är att koppla en samhällsfunktion (dricksvatten) till kemiska processer: filtrering, adsorption, sedimentation och desinfektion – och att förstå vad ett vattenverk inte klarar av.</p>
+      <p class="lgr22">Kursplan, kemi åk 7–9: ”Några kemiska processer i mark, luft och vatten samt deras koppling till frågor om miljö och hälsa, till exempel växthuseffekten, vattenrening och spridning av miljögifter.”</p>
+      <p>15 uppgifter i tre nivåer. Ett fel kostar ingen stjärna; efter två fel pulserar rätt svar. Fakta: Svenskt Vatten (dricksvattenberedning) och Naturvårdsverket (utsläpp och miljögifter). Röst: OmniVoice · CC BY-NC. Inga uppgifter sparas.</p>
+      <p class="version">Version 1 · uppdaterad 2026-12-07</p>
+    </details>
+  </div>
+</div>
+
+<div id="nivaklar" class="skarm" hidden>
+  <div class="start-lada">
+    <h2 id="niva-titel">Nivån är klar!</h2>
+    <p class="underrubrik" id="niva-stjarnor">5 av 5 stjärnor</p>
+    <button class="play" id="niva-vidare">Nästa nivå</button>
+  </div>
+</div>
+
+<div id="slutskarm" class="skarm" hidden>
+  <div class="start-lada">
+    <h2>Alla nivåer är klara!</h2>
+    <p class="underrubrik" id="slut-rad">Du vet hur vatten blir dricksvatten.</p>
+    <p class="slutstjarnor" id="slut-stjarnor">★ 15 av 15</p>
+    <button class="play" id="spela-igen">Spela igen</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
